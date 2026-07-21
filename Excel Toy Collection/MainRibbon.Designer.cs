@@ -36,9 +36,15 @@
         {
             this.ETCTab = this.Factory.CreateRibbonTab();
             this.group1 = this.Factory.CreateRibbonGroup();
-            this.button1 = this.Factory.CreateRibbonButton();
+            this.TabHome = this.Factory.CreateRibbonTab();
+            this.group2 = this.Factory.CreateRibbonGroup();
+            this.btnTransform = this.Factory.CreateRibbonButton();
+            this.button2 = this.Factory.CreateRibbonButton();
+            this.btnRgxSearch = this.Factory.CreateRibbonButton();
             this.ETCTab.SuspendLayout();
             this.group1.SuspendLayout();
+            this.TabHome.SuspendLayout();
+            this.group2.SuspendLayout();
             this.SuspendLayout();
             // 
             // ETCTab
@@ -50,27 +56,62 @@
             // 
             // group1
             // 
-            this.group1.Items.Add(this.button1);
+            this.group1.Items.Add(this.btnTransform);
+            this.group1.Items.Add(this.btnRgxSearch);
             this.group1.Label = "group1";
             this.group1.Name = "group1";
             // 
-            // button1
+            // TabHome
             // 
-            this.button1.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.button1.Label = "Transform";
-            this.button1.Name = "button1";
-            this.button1.ShowImage = true;
+            this.TabHome.ControlId.ControlIdType = Microsoft.Office.Tools.Ribbon.RibbonControlIdType.Office;
+            this.TabHome.ControlId.OfficeId = "TabHome";
+            this.TabHome.Groups.Add(this.group2);
+            this.TabHome.Label = "TabHome";
+            this.TabHome.Name = "TabHome";
+            // 
+            // group2
+            // 
+            this.group2.Items.Add(this.button2);
+            this.group2.Label = "group2";
+            this.group2.Name = "group2";
+            // 
+            // btnTransform
+            // 
+            this.btnTransform.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnTransform.Label = "Transform";
+            this.btnTransform.Name = "btnTransform";
+            this.btnTransform.ShowImage = true;
+            this.btnTransform.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnTransform_Click);
+            // 
+            // button2
+            // 
+            this.button2.Label = "btn TEST";
+            this.button2.Name = "button2";
+            this.button2.ShowImage = true;
+            // 
+            // btnRgxSearch
+            // 
+            this.btnRgxSearch.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnRgxSearch.Label = "Regex Search";
+            this.btnRgxSearch.Name = "btnRgxSearch";
+            this.btnRgxSearch.ShowImage = true;
+            this.btnRgxSearch.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnRgxSearch_Click);
             // 
             // MainRibbon
             // 
             this.Name = "MainRibbon";
             this.RibbonType = "Microsoft.Excel.Workbook";
             this.Tabs.Add(this.ETCTab);
+            this.Tabs.Add(this.TabHome);
             this.Load += new Microsoft.Office.Tools.Ribbon.RibbonUIEventHandler(this.MainRibbon_Load);
             this.ETCTab.ResumeLayout(false);
             this.ETCTab.PerformLayout();
             this.group1.ResumeLayout(false);
             this.group1.PerformLayout();
+            this.TabHome.ResumeLayout(false);
+            this.TabHome.PerformLayout();
+            this.group2.ResumeLayout(false);
+            this.group2.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -79,7 +120,11 @@
 
         internal Microsoft.Office.Tools.Ribbon.RibbonTab ETCTab;
         internal Microsoft.Office.Tools.Ribbon.RibbonGroup group1;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton button1;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnTransform;
+        internal Microsoft.Office.Tools.Ribbon.RibbonTab TabHome;
+        internal Microsoft.Office.Tools.Ribbon.RibbonGroup group2;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton button2;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnRgxSearch;
     }
 
     partial class ThisRibbonCollection
