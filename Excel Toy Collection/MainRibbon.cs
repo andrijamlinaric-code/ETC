@@ -8,6 +8,7 @@ using Excel = Microsoft.Office.Interop.Excel;
 using Office = Microsoft.Office.Core;
 using Microsoft.Office.Tools.Excel;
 using Excel_Toy_Collection.Search;
+using Excel_Toy_Collection.Export;
 //using Application = Globals.ThisAddIn.Application;
 
 namespace Excel_Toy_Collection
@@ -29,11 +30,17 @@ namespace Excel_Toy_Collection
 
         private void btnRgxSearch_Click(object sender, RibbonControlEventArgs e)
         {
-            Excel.Range a = Globals.ThisAddIn.Application.ActiveCell;
-            Excel.Range b = Globals.ThisAddIn.Application.Selection;
-            a.CurrentRegion.RegexFind(@"[0-9]");
-
+            Range a = Globals.ThisAddIn.Application.ActiveCell;
+            Range b = Globals.ThisAddIn.Application.Selection;
+            //a.CurrentRegion.RegexFind(@"\d");
+            SearchForm search = new SearchForm();
+            search.Show();
             //a.Worksheet.Cells
+        }
+
+        private void btnExport_Click(object sender, RibbonControlEventArgs e)
+        {
+            (Globals.ThisAddIn.Application.Selection as Range).Export();
         }
     }
 }

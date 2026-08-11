@@ -19,15 +19,26 @@ namespace Excel_Toy_Collection.Search
 {
     public static class Search_Revisited
     {
-        public static void RegexFind(this Excel.Range rng, string pattern)
+        public static Excel.Range RegexFind(this Excel.Range rng, VBScript_RegExp_55.RegExp rgx)
         {
+            try
+            {
+                rgx.Test("");
+            }
+            catch(Exception ex) {
+                throw new ArgumentException("Invalid Regular Expression", nameof(rgx));
+            }
             Excel.Worksheet worksheet = Globals.ThisAddIn.Application.ActiveSheet;
-            Regex rgx = new Regex(pattern);
+            Range result = null;
             foreach (Excel.Range cell in rng.Cells)
             {
-                if (rgx.IsMatch(cell.Text))
-                    MessageBox.Show(cell.Address);
+                if (rgx.Test(cell.Text))
+                {
+                    if (result is null) result = cell;
+                    else result = Globals.ThisAddIn.Application.Union(result, cell);
+                }
             }
+            return result;
         }
         public static void Ssearch(string pattern)
         {

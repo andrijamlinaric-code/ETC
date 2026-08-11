@@ -39,8 +39,9 @@
             this.TabHome = this.Factory.CreateRibbonTab();
             this.group2 = this.Factory.CreateRibbonGroup();
             this.btnTransform = this.Factory.CreateRibbonButton();
-            this.button2 = this.Factory.CreateRibbonButton();
             this.btnRgxSearch = this.Factory.CreateRibbonButton();
+            this.button2 = this.Factory.CreateRibbonButton();
+            this.btnExport = this.Factory.CreateRibbonSplitButton();
             this.ETCTab.SuspendLayout();
             this.group1.SuspendLayout();
             this.TabHome.SuspendLayout();
@@ -58,6 +59,7 @@
             // 
             this.group1.Items.Add(this.btnTransform);
             this.group1.Items.Add(this.btnRgxSearch);
+            this.group1.Items.Add(this.btnExport);
             this.group1.Label = "group1";
             this.group1.Name = "group1";
             // 
@@ -83,12 +85,6 @@
             this.btnTransform.ShowImage = true;
             this.btnTransform.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnTransform_Click);
             // 
-            // button2
-            // 
-            this.button2.Label = "btn TEST";
-            this.button2.Name = "button2";
-            this.button2.ShowImage = true;
-            // 
             // btnRgxSearch
             // 
             this.btnRgxSearch.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
@@ -96,6 +92,19 @@
             this.btnRgxSearch.Name = "btnRgxSearch";
             this.btnRgxSearch.ShowImage = true;
             this.btnRgxSearch.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnRgxSearch_Click);
+            // 
+            // button2
+            // 
+            this.button2.Label = "btn TEST";
+            this.button2.Name = "button2";
+            this.button2.ShowImage = true;
+            // 
+            // btnExport
+            // 
+            this.btnExport.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnExport.Label = "Export";
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExport_Click);
             // 
             // MainRibbon
             // 
@@ -125,6 +134,7 @@
         internal Microsoft.Office.Tools.Ribbon.RibbonGroup group2;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton button2;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnRgxSearch;
+        internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton btnExport;
     }
 
     partial class ThisRibbonCollection
