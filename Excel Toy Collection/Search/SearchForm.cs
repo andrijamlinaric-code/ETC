@@ -43,7 +43,16 @@ namespace Excel_Toy_Collection.Search
             pattern = txtRegex.Text;
 
             Range all = Globals.ThisAddIn.Application.ActiveSheet.UsedRange.Cells;
-            Range selection = Globals.ThisAddIn.Application.Selection;
+            Range selection = Globals.ThisAddIn.Application.Range["A1"];
+            try
+            {
+                selection = Globals.ThisAddIn.Application.Selection;
+            }
+            catch (Exception ex)
+            {
+
+            }
+            
             Range searchField = (selection.Count == 1 ? all : selection);
 
             VBScript_RegExp_55.RegExp regex = new VBScript_RegExp_55.RegExp();

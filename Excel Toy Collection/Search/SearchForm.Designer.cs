@@ -247,8 +247,10 @@
             // 
             // SearchForm
             // 
+            this.AcceptButton = this.btnFind;
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.CancelButton = this.btnClose;
             this.ClientSize = new System.Drawing.Size(714, 247);
             this.Controls.Add(this.lstFound);
             this.Controls.Add(this.flowLayoutPanel1);

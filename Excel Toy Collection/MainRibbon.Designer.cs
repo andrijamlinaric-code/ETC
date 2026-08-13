@@ -42,6 +42,10 @@
             this.btnRgxSearch = this.Factory.CreateRibbonButton();
             this.button2 = this.Factory.CreateRibbonButton();
             this.btnExport = this.Factory.CreateRibbonSplitButton();
+            this.btnExportCSV = this.Factory.CreateRibbonButton();
+            this.btnExportMarkdown = this.Factory.CreateRibbonButton();
+            this.btnHTML = this.Factory.CreateRibbonButton();
+            this.btnLaTex = this.Factory.CreateRibbonButton();
             this.ETCTab.SuspendLayout();
             this.group1.SuspendLayout();
             this.TabHome.SuspendLayout();
@@ -102,9 +106,41 @@
             // btnExport
             // 
             this.btnExport.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnExport.Items.Add(this.btnExportCSV);
+            this.btnExport.Items.Add(this.btnExportMarkdown);
+            this.btnExport.Items.Add(this.btnHTML);
+            this.btnExport.Items.Add(this.btnLaTex);
             this.btnExport.Label = "Export";
             this.btnExport.Name = "btnExport";
             this.btnExport.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExport_Click);
+            // 
+            // btnExportCSV
+            // 
+            this.btnExportCSV.Label = "CSV";
+            this.btnExportCSV.Name = "btnExportCSV";
+            this.btnExportCSV.ShowImage = true;
+            this.btnExportCSV.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExportCSV_Click);
+            // 
+            // btnExportMarkdown
+            // 
+            this.btnExportMarkdown.Label = "Markdown";
+            this.btnExportMarkdown.Name = "btnExportMarkdown";
+            this.btnExportMarkdown.ShowImage = true;
+            this.btnExportMarkdown.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExportMarkdown_Click);
+            // 
+            // btnHTML
+            // 
+            this.btnHTML.Label = "HTML";
+            this.btnHTML.Name = "btnHTML";
+            this.btnHTML.ShowImage = true;
+            this.btnHTML.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHTML_Click);
+            // 
+            // btnLaTex
+            // 
+            this.btnLaTex.Label = "LaTex";
+            this.btnLaTex.Name = "btnLaTex";
+            this.btnLaTex.ShowImage = true;
+            this.btnLaTex.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnLaTex_Click);
             // 
             // MainRibbon
             // 
@@ -135,6 +171,10 @@
         internal Microsoft.Office.Tools.Ribbon.RibbonButton button2;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnRgxSearch;
         internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton btnExport;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnExportCSV;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnExportMarkdown;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnHTML;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnLaTex;
     }
 
     partial class ThisRibbonCollection

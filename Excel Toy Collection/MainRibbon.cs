@@ -9,6 +9,8 @@ using Office = Microsoft.Office.Core;
 using Microsoft.Office.Tools.Excel;
 using Excel_Toy_Collection.Search;
 using Excel_Toy_Collection.Export;
+using System.Windows.Forms;
+using System.Xml;
 //using Application = Globals.ThisAddIn.Application;
 
 namespace Excel_Toy_Collection
@@ -30,8 +32,6 @@ namespace Excel_Toy_Collection
 
         private void btnRgxSearch_Click(object sender, RibbonControlEventArgs e)
         {
-            Range a = Globals.ThisAddIn.Application.ActiveCell;
-            Range b = Globals.ThisAddIn.Application.Selection;
             //a.CurrentRegion.RegexFind(@"\d");
             SearchForm search = new SearchForm();
             search.Show();
@@ -40,7 +40,60 @@ namespace Excel_Toy_Collection
 
         private void btnExport_Click(object sender, RibbonControlEventArgs e)
         {
-            (Globals.ThisAddIn.Application.Selection as Range).Export();
+            ExportForm export = new ExportForm();
+            export.Show();
+        }
+
+        private void btnExportCSV_Click(object sender, RibbonControlEventArgs e)
+        {
+            if (!(Globals.ThisAddIn.Application.Selection is Range))
+            {
+                MessageBox.Show("What you selected is not a range", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            Globals.ThisAddIn.Application.StatusBar = "Output was copied to Clipboard";
+            string output = Exports_VanillaPlus.Export(Globals.ThisAddIn.Application.Selection, Exports_VanillaPlus.ExportFormat.CSV);
+            Clipboard.SetText(output);
+            Globals.ThisAddIn.Application.StatusBar = false;
+        }
+
+        private void btnExportMarkdown_Click(object sender, RibbonControlEventArgs e)
+        {
+            if (!(Globals.ThisAddIn.Application.Selection is Range))
+            {
+                MessageBox.Show("What you selected is not a range", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            Globals.ThisAddIn.Application.StatusBar = "Output was copied to Clipboard";
+            string output = Exports_VanillaPlus.Export(Globals.ThisAddIn.Application.Selection, Exports_VanillaPlus.ExportFormat.Markdown);
+            Clipboard.SetText(output);
+            Globals.ThisAddIn.Application.StatusBar = false;
+        }
+
+        private void btnHTML_Click(object sender, RibbonControlEventArgs e)
+        {
+            if (!(Globals.ThisAddIn.Application.Selection is Range))
+            {
+                MessageBox.Show("What you selected is not a range", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            Globals.ThisAddIn.Application.StatusBar = "Output was copied to Clipboard";
+            string output = Exports_VanillaPlus.Export(Globals.ThisAddIn.Application.Selection, Exports_VanillaPlus.ExportFormat.HTML);
+            Clipboard.SetText(output);
+            Globals.ThisAddIn.Application.StatusBar = false;
+        }
+
+        private void btnLaTex_Click(object sender, RibbonControlEventArgs e)
+        {
+            if (!(Globals.ThisAddIn.Application.Selection is Range))
+            {
+                MessageBox.Show("What you selected is not a range", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            Globals.ThisAddIn.Application.StatusBar = "Output was copied to Clipboard";
+            string output = Exports_VanillaPlus.Export(Globals.ThisAddIn.Application.Selection, Exports_VanillaPlus.ExportFormat.LaTex);
+            Clipboard.SetText(output);
+            Globals.ThisAddIn.Application.StatusBar = false;
         }
     }
 }
