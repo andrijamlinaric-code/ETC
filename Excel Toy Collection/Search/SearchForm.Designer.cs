@@ -33,6 +33,7 @@
             this.btnClose = new System.Windows.Forms.Button();
             this.btnFind = new System.Windows.Forms.Button();
             this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnReplace = new System.Windows.Forms.Button();
             this.lstFound = new System.Windows.Forms.ListView();
             this.workbook = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.worksheet = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
@@ -41,6 +42,8 @@
             this.value = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.formula = ((System.Windows.Forms.ColumnHeader)(new System.Windows.Forms.ColumnHeader()));
             this.tabFind = new System.Windows.Forms.TabPage();
+            this.lblreplacepattern = new System.Windows.Forms.Label();
+            this.txtReplace = new System.Windows.Forms.TextBox();
             this.boxRegex = new System.Windows.Forms.GroupBox();
             this.chkGlobal = new System.Windows.Forms.CheckBox();
             this.chkIgnoreCase = new System.Windows.Forms.CheckBox();
@@ -60,7 +63,7 @@
             this.stsStrip.ImageScalingSize = new System.Drawing.Size(24, 24);
             this.stsStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.stslblfound});
-            this.stsStrip.Location = new System.Drawing.Point(0, 225);
+            this.stsStrip.Location = new System.Drawing.Point(0, 252);
             this.stsStrip.Name = "stsStrip";
             this.stsStrip.Size = new System.Drawing.Size(714, 22);
             this.stsStrip.TabIndex = 5;
@@ -76,6 +79,7 @@
             this.btnClose.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.btnClose.AutoSize = true;
             this.btnClose.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnClose.DialogResult = System.Windows.Forms.DialogResult.Cancel;
             this.btnClose.Location = new System.Drawing.Point(630, 5);
             this.btnClose.Margin = new System.Windows.Forms.Padding(5);
             this.btnClose.Name = "btnClose";
@@ -107,12 +111,28 @@
             this.flowLayoutPanel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.flowLayoutPanel1.Controls.Add(this.btnClose);
             this.flowLayoutPanel1.Controls.Add(this.btnFind);
+            this.flowLayoutPanel1.Controls.Add(this.btnReplace);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.RightToLeft;
-            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 195);
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(0, 221);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
             this.flowLayoutPanel1.Size = new System.Drawing.Size(714, 50);
             this.flowLayoutPanel1.TabIndex = 6;
+            // 
+            // btnReplace
+            // 
+            this.btnReplace.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnReplace.AutoSize = true;
+            this.btnReplace.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.btnReplace.Location = new System.Drawing.Point(339, 5);
+            this.btnReplace.Margin = new System.Windows.Forms.Padding(5);
+            this.btnReplace.Name = "btnReplace";
+            this.btnReplace.Padding = new System.Windows.Forms.Padding(10, 5, 10, 5);
+            this.btnReplace.Size = new System.Drawing.Size(162, 40);
+            this.btnReplace.TabIndex = 4;
+            this.btnReplace.Text = "Replace selected";
+            this.btnReplace.UseVisualStyleBackColor = true;
+            this.btnReplace.Click += new System.EventHandler(this.btnReplace_Click);
             // 
             // lstFound
             // 
@@ -127,7 +147,7 @@
             this.lstFound.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lstFound.FullRowSelect = true;
             this.lstFound.HideSelection = false;
-            this.lstFound.Location = new System.Drawing.Point(0, 245);
+            this.lstFound.Location = new System.Drawing.Point(0, 271);
             this.lstFound.Name = "lstFound";
             this.lstFound.Size = new System.Drawing.Size(714, 0);
             this.lstFound.TabIndex = 7;
@@ -161,16 +181,36 @@
             // 
             // tabFind
             // 
+            this.tabFind.Controls.Add(this.lblreplacepattern);
+            this.tabFind.Controls.Add(this.txtReplace);
             this.tabFind.Controls.Add(this.boxRegex);
             this.tabFind.Controls.Add(this.lblpattern);
             this.tabFind.Controls.Add(this.txtRegex);
             this.tabFind.Location = new System.Drawing.Point(4, 29);
             this.tabFind.Name = "tabFind";
             this.tabFind.Padding = new System.Windows.Forms.Padding(3);
-            this.tabFind.Size = new System.Drawing.Size(706, 162);
+            this.tabFind.Size = new System.Drawing.Size(706, 188);
             this.tabFind.TabIndex = 0;
-            this.tabFind.Text = "Search";
+            this.tabFind.Text = "Find & Replace";
             this.tabFind.UseVisualStyleBackColor = true;
+            // 
+            // lblreplacepattern
+            // 
+            this.lblreplacepattern.AutoSize = true;
+            this.lblreplacepattern.Location = new System.Drawing.Point(7, 39);
+            this.lblreplacepattern.Name = "lblreplacepattern";
+            this.lblreplacepattern.Size = new System.Drawing.Size(127, 20);
+            this.lblreplacepattern.TabIndex = 8;
+            this.lblreplacepattern.Text = "Replace pattern:";
+            // 
+            // txtReplace
+            // 
+            this.txtReplace.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.txtReplace.Location = new System.Drawing.Point(140, 36);
+            this.txtReplace.Name = "txtReplace";
+            this.txtReplace.Size = new System.Drawing.Size(560, 26);
+            this.txtReplace.TabIndex = 1;
             // 
             // boxRegex
             // 
@@ -180,10 +220,10 @@
             this.boxRegex.Controls.Add(this.chkGlobal);
             this.boxRegex.Controls.Add(this.chkIgnoreCase);
             this.boxRegex.Controls.Add(this.chkMulitline);
-            this.boxRegex.Location = new System.Drawing.Point(11, 36);
+            this.boxRegex.Location = new System.Drawing.Point(11, 68);
             this.boxRegex.Name = "boxRegex";
-            this.boxRegex.Size = new System.Drawing.Size(200, 120);
-            this.boxRegex.TabIndex = 6;
+            this.boxRegex.Size = new System.Drawing.Size(200, 114);
+            this.boxRegex.TabIndex = 2;
             this.boxRegex.TabStop = false;
             this.boxRegex.Text = "Regex Options";
             // 
@@ -193,7 +233,7 @@
             this.chkGlobal.Location = new System.Drawing.Point(6, 25);
             this.chkGlobal.Name = "chkGlobal";
             this.chkGlobal.Size = new System.Drawing.Size(81, 24);
-            this.chkGlobal.TabIndex = 3;
+            this.chkGlobal.TabIndex = 0;
             this.chkGlobal.Text = "Global";
             this.chkGlobal.UseVisualStyleBackColor = true;
             // 
@@ -203,7 +243,7 @@
             this.chkIgnoreCase.Location = new System.Drawing.Point(6, 85);
             this.chkIgnoreCase.Name = "chkIgnoreCase";
             this.chkIgnoreCase.Size = new System.Drawing.Size(118, 24);
-            this.chkIgnoreCase.TabIndex = 5;
+            this.chkIgnoreCase.TabIndex = 2;
             this.chkIgnoreCase.Text = "IgnoreCase";
             this.chkIgnoreCase.UseVisualStyleBackColor = true;
             // 
@@ -213,7 +253,7 @@
             this.chkMulitline.Location = new System.Drawing.Point(6, 55);
             this.chkMulitline.Name = "chkMulitline";
             this.chkMulitline.Size = new System.Drawing.Size(92, 24);
-            this.chkMulitline.TabIndex = 4;
+            this.chkMulitline.TabIndex = 1;
             this.chkMulitline.Text = "Multiline";
             this.chkMulitline.UseVisualStyleBackColor = true;
             // 
@@ -222,9 +262,9 @@
             this.lblpattern.AutoSize = true;
             this.lblpattern.Location = new System.Drawing.Point(7, 7);
             this.lblpattern.Name = "lblpattern";
-            this.lblpattern.Size = new System.Drawing.Size(111, 20);
+            this.lblpattern.Size = new System.Drawing.Size(114, 20);
             this.lblpattern.TabIndex = 2;
-            this.lblpattern.Text = "Regex uzorak:";
+            this.lblpattern.Text = "Regex pattern:";
             // 
             // txtRegex
             // 
@@ -242,7 +282,7 @@
             this.tabControl.Location = new System.Drawing.Point(0, 0);
             this.tabControl.Name = "tabControl";
             this.tabControl.SelectedIndex = 0;
-            this.tabControl.Size = new System.Drawing.Size(714, 195);
+            this.tabControl.Size = new System.Drawing.Size(714, 221);
             this.tabControl.TabIndex = 2;
             // 
             // SearchForm
@@ -251,13 +291,13 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.CancelButton = this.btnClose;
-            this.ClientSize = new System.Drawing.Size(714, 247);
+            this.ClientSize = new System.Drawing.Size(714, 274);
             this.Controls.Add(this.lstFound);
             this.Controls.Add(this.flowLayoutPanel1);
             this.Controls.Add(this.tabControl);
             this.Controls.Add(this.stsStrip);
             this.MinimizeBox = false;
-            this.MinimumSize = new System.Drawing.Size(736, 303);
+            this.MinimumSize = new System.Drawing.Size(736, 330);
             this.Name = "SearchForm";
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
@@ -298,5 +338,8 @@
         private System.Windows.Forms.Label lblpattern;
         private System.Windows.Forms.TextBox txtRegex;
         private System.Windows.Forms.TabControl tabControl;
+        private System.Windows.Forms.Label lblreplacepattern;
+        private System.Windows.Forms.TextBox txtReplace;
+        private System.Windows.Forms.Button btnReplace;
     }
 }

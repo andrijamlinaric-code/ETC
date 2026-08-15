@@ -11,6 +11,7 @@ using Office = Microsoft.Office.Core;
 using Microsoft.Office.Tools.Excel;
 using System.Windows.Forms;
 using System.Data.OleDb;
+using Microsoft.Vbe.Interop;
 
 namespace Excel_Toy_Collection
 {
@@ -23,6 +24,8 @@ namespace Excel_Toy_Collection
                 Globals.Factory.GetVstoObject(Globals.ThisAddIn.Application.ActiveSheet);
             ADODB.Connection connection;
             ADODB.Recordset recordset;
+            CodeModule a = Globals.ThisAddIn.Application.VBE.SelectedVBComponent.CodeModule;
+            MessageBox.Show(a.Name);
         }
     }
 }

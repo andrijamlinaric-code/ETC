@@ -41,6 +41,14 @@ namespace Excel_Toy_Collection.Export
 
             Range selection = Globals.ThisAddIn.Application.Selection;
 
+            if (selection.Cells.Count > 100)
+            {
+                if(MessageBox.Show("You selected many cells. (This might take a long time)\r\n Do you want to continue?", "Sure?", MessageBoxButtons.YesNo)== DialogResult.No)
+                {
+                    return;
+                }
+            }
+
             txtOutput.Text = Export.Exports_VanillaPlus.Export(selection, (Exports_VanillaPlus.ExportFormat)lstFormats.SelectedItem).Replace("\n",Environment.NewLine);
         }
 

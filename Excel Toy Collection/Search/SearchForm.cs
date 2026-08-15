@@ -50,7 +50,7 @@ namespace Excel_Toy_Collection.Search
             }
             catch (Exception ex)
             {
-
+                selection = all;
             }
             
             Range searchField = (selection.Count == 1 ? all : selection);
@@ -83,7 +83,7 @@ namespace Excel_Toy_Collection.Search
                 return;
             }
 
-            this.Height = (this.Height == this.MinimumSize.Height ? 400 : this.Height);
+            this.Height = (this.Height == this.MinimumSize.Height ? 420 : this.Height);
             
             stslblfound.Text = string.Format("Found {0} matched cells", found.Count);
             foreach (Range cell in found)
@@ -115,6 +115,47 @@ namespace Excel_Toy_Collection.Search
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void btnReplace_Click(object sender, EventArgs e)
+        {
+            string pattern = txtRegex.Text;
+            string patternreplace = txtReplace.Text;
+
+            VBScript_RegExp_55.RegExp regex = new VBScript_RegExp_55.RegExp();
+
+            regex.Pattern = pattern;
+
+            regex.Global = chkGlobal.Checked;
+            regex.Multiline = chkMulitline.Checked;
+            regex.IgnoreCase = chkIgnoreCase.Checked;
+
+            try
+            {
+                regex.Replace("","");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error in Regex expression", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                txtRegex.Select();
+                return;
+            }
+
+            Range all = Globals.ThisAddIn.Application.ActiveSheet.UsedRange.Cells;
+            Range selection = Globals.ThisAddIn.Application.Range["A1"];
+            try
+            {
+                selection = Globals.ThisAddIn.Application.Selection;
+            }
+            catch (Exception ex)
+            {
+                selection = all;
+            }
+
+            Range searchField = (selection.Count == 1 ? all : selection);
+
+            searchField.RegexReplace(regex, patternreplace);
+
         }
     }
 }
