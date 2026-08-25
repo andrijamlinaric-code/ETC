@@ -29,13 +29,91 @@ namespace Excel_Toy_Collection.Search
                 throw new ArgumentException("Invalid Regular Expression", nameof(rgx));
             }
             Range result = null;
+            Range[] matches = new Range[29];
+            int matched_count = 0;
             foreach (Excel.Range cell in rng.Cells)
             {
                 if (rgx.Test(cell.Text))
                 {
-                    if (result is null) result = cell;
-                    else result = Globals.ThisAddIn.Application.Union(result, cell);
+                    if (result is null)
+                    {
+                        result = cell;
+                        for (int i = 0; i < matches.Length; i++) matches[i] = result;
+                    }
+                    else
+                    {
+                        matches[matched_count++] = cell;
+                        if (matched_count  == matches.Length)
+                        {
+                            matched_count = 0;
+                            result = Globals.ThisAddIn.Application.Union(result,
+                                matches[0],
+                                matches[1],
+                                matches[2],
+                                matches[3],
+                                matches[4],
+                                matches[5],
+                                matches[6],
+                                matches[7],
+                                matches[8],
+                                matches[9],
+                                matches[10],
+                                matches[11],
+                                matches[12],
+                                matches[13],
+                                matches[14],
+                                matches[15],
+                                matches[16],
+                                matches[17],    
+                                matches[18],
+                                matches[19],
+                                matches[20],
+                                matches[21],
+                                matches[22],
+                                matches[23],
+                                matches[24],
+                                matches[25],
+                                matches[26],
+                                matches[27],
+                                matches[28]
+                                );
+                        }
+                    }
                 }
+            }
+            if (!(result is null))
+            {
+                result = Globals.ThisAddIn.Application.Union(result,
+                    matches[0],
+                    matches[1],
+                    matches[2],
+                    matches[3],
+                    matches[4],
+                    matches[5],
+                    matches[6],
+                    matches[7],
+                    matches[8],
+                    matches[9],
+                    matches[10],
+                    matches[11],
+                    matches[12],
+                    matches[13],
+                    matches[14],
+                    matches[15],
+                    matches[16],
+                    matches[17],
+                    matches[18],
+                    matches[19],
+                    matches[20],
+                    matches[21],
+                    matches[22],
+                    matches[23],
+                    matches[24],
+                    matches[25],
+                    matches[26],
+                    matches[27],
+                    matches[28]
+                    );
             }
             return result;
         }

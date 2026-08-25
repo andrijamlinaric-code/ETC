@@ -46,14 +46,18 @@ namespace Excel_Toy_Collection.Search
             Range selection = Globals.ThisAddIn.Application.Range["A1"];
             try
             {
-                selection = Globals.ThisAddIn.Application.Selection;
+                selection = Globals.ThisAddIn.Application.Intersect(Globals.ThisAddIn.Application.Selection, all);
             }
             catch (Exception ex)
             {
                 selection = all;
             }
-            
-            Range searchField = (selection.Count == 1 ? all : selection);
+
+            Range searchField = all;
+            if (!(selection is null))
+            {
+                searchField = (selection.Count == 1 ? all : selection);
+            }
 
             VBScript_RegExp_55.RegExp regex = new VBScript_RegExp_55.RegExp();
 
@@ -145,7 +149,7 @@ namespace Excel_Toy_Collection.Search
             Range selection = Globals.ThisAddIn.Application.Range["A1"];
             try
             {
-                selection = Globals.ThisAddIn.Application.Selection;
+                selection = Globals.ThisAddIn.Application.Intersect(Globals.ThisAddIn.Application.Selection, all);
             }
             catch (Exception ex)
             {

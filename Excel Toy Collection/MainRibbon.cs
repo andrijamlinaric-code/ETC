@@ -11,6 +11,7 @@ using Excel_Toy_Collection.Search;
 using Excel_Toy_Collection.Export;
 using System.Windows.Forms;
 using System.Xml;
+using Excel_Toy_Collection.SQL;
 //using Application = Globals.ThisAddIn.Application;
 
 namespace Excel_Toy_Collection
@@ -24,7 +25,7 @@ namespace Excel_Toy_Collection
 
         private void btnTransform_Click(object sender, RibbonControlEventArgs e)
         {
-            TransmutationTable.DoTransform();
+            //TransmutationTable.DoTransform();
             //Search.Search_Revisited.Search("ABC");
             //Globals.ThisAddIn.Application.ActiveCell.Style = Globals.ThisAddIn.Application.ActiveWorkbook.Styles["Custom"];
             //Globals.ThisAddIn.Application.ActiveCell.Value = 99999.99;
@@ -94,6 +95,24 @@ namespace Excel_Toy_Collection
             string output = Exports_VanillaPlus.Export(Globals.ThisAddIn.Application.Selection, Exports_VanillaPlus.ExportFormat.LaTex);
             Clipboard.SetText(output);
             Globals.ThisAddIn.Application.StatusBar = false;
+        }
+
+        private void btnExecute_Click(object sender, RibbonControlEventArgs e)
+        {
+            try
+            {
+                TransmutationTable.SQLfetch(ebxConnString.Text, ebxSQLCommand.Text);
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void grpSQL_DialogLauncherClick(object sender, RibbonControlEventArgs e)
+        {
+            SQLForm SQLform = new SQLForm();
+            SQLform.Show();
         }
     }
 }

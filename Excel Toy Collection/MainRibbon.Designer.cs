@@ -34,6 +34,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl1 = this.Factory.CreateRibbonDialogLauncher();
             this.ETCTab = this.Factory.CreateRibbonTab();
             this.grpData = this.Factory.CreateRibbonGroup();
             this.TabHome = this.Factory.CreateRibbonTab();
@@ -43,8 +44,8 @@
             this.btnExport = this.Factory.CreateRibbonSplitButton();
             this.btnExportCSV = this.Factory.CreateRibbonButton();
             this.btnExportMarkdown = this.Factory.CreateRibbonButton();
-            this.btnHTML = this.Factory.CreateRibbonButton();
-            this.btnLaTex = this.Factory.CreateRibbonButton();
+            this.btnExportHTML = this.Factory.CreateRibbonButton();
+            this.btnExportLaTex = this.Factory.CreateRibbonButton();
             this.button2 = this.Factory.CreateRibbonButton();
             this.grpSQL = this.Factory.CreateRibbonGroup();
             this.btnExecute = this.Factory.CreateRibbonButton();
@@ -108,8 +109,8 @@
             this.btnExport.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
             this.btnExport.Items.Add(this.btnExportCSV);
             this.btnExport.Items.Add(this.btnExportMarkdown);
-            this.btnExport.Items.Add(this.btnHTML);
-            this.btnExport.Items.Add(this.btnLaTex);
+            this.btnExport.Items.Add(this.btnExportHTML);
+            this.btnExport.Items.Add(this.btnExportLaTex);
             this.btnExport.Label = "Export";
             this.btnExport.Name = "btnExport";
             this.btnExport.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExport_Click);
@@ -128,19 +129,19 @@
             this.btnExportMarkdown.ShowImage = true;
             this.btnExportMarkdown.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExportMarkdown_Click);
             // 
-            // btnHTML
+            // btnExportHTML
             // 
-            this.btnHTML.Label = "HTML";
-            this.btnHTML.Name = "btnHTML";
-            this.btnHTML.ShowImage = true;
-            this.btnHTML.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHTML_Click);
+            this.btnExportHTML.Label = "HTML";
+            this.btnExportHTML.Name = "btnExportHTML";
+            this.btnExportHTML.ShowImage = true;
+            this.btnExportHTML.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnHTML_Click);
             // 
-            // btnLaTex
+            // btnExportLaTex
             // 
-            this.btnLaTex.Label = "LaTex";
-            this.btnLaTex.Name = "btnLaTex";
-            this.btnLaTex.ShowImage = true;
-            this.btnLaTex.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnLaTex_Click);
+            this.btnExportLaTex.Label = "LaTex";
+            this.btnExportLaTex.Name = "btnExportLaTex";
+            this.btnExportLaTex.ShowImage = true;
+            this.btnExportLaTex.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnLaTex_Click);
             // 
             // button2
             // 
@@ -150,11 +151,13 @@
             // 
             // grpSQL
             // 
+            this.grpSQL.DialogLauncher = ribbonDialogLauncherImpl1;
             this.grpSQL.Items.Add(this.btnExecute);
-            this.grpSQL.Items.Add(this.ebxSQLCommand);
             this.grpSQL.Items.Add(this.ebxConnString);
+            this.grpSQL.Items.Add(this.ebxSQLCommand);
             this.grpSQL.Label = "SQL Driver";
             this.grpSQL.Name = "grpSQL";
+            this.grpSQL.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.grpSQL_DialogLauncherClick);
             // 
             // btnExecute
             // 
@@ -162,6 +165,7 @@
             this.btnExecute.Label = "Execute";
             this.btnExecute.Name = "btnExecute";
             this.btnExecute.ShowImage = true;
+            this.btnExecute.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExecute_Click);
             // 
             // ebxSQLCommand
             // 
@@ -206,8 +210,8 @@
         internal Microsoft.Office.Tools.Ribbon.RibbonSplitButton btnExport;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnExportCSV;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnExportMarkdown;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnHTML;
-        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnLaTex;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnExportHTML;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnExportLaTex;
         internal Microsoft.Office.Tools.Ribbon.RibbonGroup grpSQL;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnExecute;
         internal Microsoft.Office.Tools.Ribbon.RibbonEditBox ebxSQLCommand;

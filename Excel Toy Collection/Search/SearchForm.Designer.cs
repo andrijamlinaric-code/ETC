@@ -303,6 +303,7 @@
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Regex Search";
+            this.TopMost = true;
             this.stsStrip.ResumeLayout(false);
             this.stsStrip.PerformLayout();
             this.flowLayoutPanel1.ResumeLayout(false);
