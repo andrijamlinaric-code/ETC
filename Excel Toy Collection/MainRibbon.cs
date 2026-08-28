@@ -12,6 +12,7 @@ using Excel_Toy_Collection.Export;
 using System.Windows.Forms;
 using System.Xml;
 using Excel_Toy_Collection.SQL;
+using Excel_Toy_Collection.Conversion;
 //using Application = Globals.ThisAddIn.Application;
 
 namespace Excel_Toy_Collection
@@ -113,6 +114,12 @@ namespace Excel_Toy_Collection
         {
             SQLForm SQLform = new SQLForm();
             SQLform.Show();
+        }
+
+        private void btnConvert_Click(object sender, RibbonControlEventArgs e)
+        {
+            Conversion.Conversion conversionForm = new Conversion.Conversion();
+            conversionForm.Show();
         }
     }
 }

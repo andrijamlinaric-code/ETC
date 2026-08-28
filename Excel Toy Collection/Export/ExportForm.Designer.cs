@@ -104,8 +104,7 @@
             this.MinimizeBox = false;
             this.Name = "ExportForm";
             this.ShowIcon = false;
-            this.ShowInTaskbar = false;
-            this.Text = "ExportForm";
+            this.Text = "Export";
             this.TopMost = true;
             this.Load += new System.EventHandler(this.ExportForm_Load);
             this.flowLayoutPanel1.ResumeLayout(false);

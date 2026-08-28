@@ -190,6 +190,12 @@
     can be found.
   -->
   <ItemGroup>
+    <Compile Include="Conversion\Conversion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Conversion\Conversion.Designer.cs">
+      <DependentUpon>Conversion.cs</DependentUpon>
+    </Compile>
     <Compile Include="Export\ExportForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -220,6 +226,9 @@
       <DependentUpon>SQLForm.cs</DependentUpon>
     </Compile>
     <Compile Include="SQL\TransmutationTable.cs" />
+    <EmbeddedResource Include="Conversion\Conversion.resx">
+      <DependentUpon>Conversion.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Export\ExportForm.resx">
       <DependentUpon>ExportForm.cs</DependentUpon>
     </EmbeddedResource>

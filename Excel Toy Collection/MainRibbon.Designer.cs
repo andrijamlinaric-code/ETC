@@ -51,6 +51,7 @@
             this.btnExecute = this.Factory.CreateRibbonButton();
             this.ebxSQLCommand = this.Factory.CreateRibbonEditBox();
             this.ebxConnString = this.Factory.CreateRibbonEditBox();
+            this.btnConvert = this.Factory.CreateRibbonButton();
             this.ETCTab.SuspendLayout();
             this.grpData.SuspendLayout();
             this.TabHome.SuspendLayout();
@@ -71,6 +72,7 @@
             this.grpData.Items.Add(this.btnTransform);
             this.grpData.Items.Add(this.btnRgxSearch);
             this.grpData.Items.Add(this.btnExport);
+            this.grpData.Items.Add(this.btnConvert);
             this.grpData.Label = "Data Manipulation";
             this.grpData.Name = "grpData";
             // 
@@ -177,6 +179,14 @@
             this.ebxConnString.Label = "Connection String";
             this.ebxConnString.Name = "ebxConnString";
             // 
+            // btnConvert
+            // 
+            this.btnConvert.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnConvert.Label = "Convert";
+            this.btnConvert.Name = "btnConvert";
+            this.btnConvert.ShowImage = true;
+            this.btnConvert.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnConvert_Click);
+            // 
             // MainRibbon
             // 
             this.Name = "MainRibbon";
@@ -216,6 +226,7 @@
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnExecute;
         internal Microsoft.Office.Tools.Ribbon.RibbonEditBox ebxSQLCommand;
         internal Microsoft.Office.Tools.Ribbon.RibbonEditBox ebxConnString;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnConvert;
     }
 
     partial class ThisRibbonCollection
