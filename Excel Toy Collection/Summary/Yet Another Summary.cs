@@ -148,13 +148,62 @@ namespace Excel_Toy_Collection.Summary
         public string LongestString()
         {
             if (!strings.Any()) return string.Empty;
-            string result = strings.OrderBy(i=>i.Length).First();
+            string result = strings.OrderByDescending(i=>i.Length).First();
             return result;
         }
         public string ShortestString()
         {
             if (!strings.Any()) return string.Empty;
-            string result = strings.OrderByDescending(i => i.Length).First();
+            string result = strings.OrderBy(i => i.Length).First();
+            return result;
+        }
+        public string MostCommonString()
+        {
+            if (!strings.Any()) return string.Empty;
+            string result = strings.GroupBy(i => i).OrderByDescending(grp => grp.Count()).Select(grp => grp.Key).First();
+            return result;
+        }
+
+        public int MondayDates()
+        {
+            if (!dates.Any()) return 0;
+            int result = dates.GroupBy(i => i.DayOfWeek).Where(grp => grp.Key == DayOfWeek.Monday).Select(grp => grp.Count()).First();
+            return result;
+        }
+        public int TuesdayDates()
+        {
+            if (!dates.Any()) return 0;
+            int result = dates.GroupBy(i => i.DayOfWeek).Where(grp => grp.Key == DayOfWeek.Tuesday).Select(grp => grp.Count()).First();
+            return result;
+        }
+        public int WednesdayDates()
+        {
+            if (!dates.Any()) return 0;
+            int result = dates.GroupBy(i => i.DayOfWeek).Where(grp => grp.Key == DayOfWeek.Wednesday).Select(grp => grp.Count()).First();
+            return result;
+        }
+        public int ThursdayDates()
+        {
+            if (!dates.Any()) return 0;
+            int result = dates.GroupBy(i => i.DayOfWeek).Where(grp => grp.Key == DayOfWeek.Thursday).Select(grp => grp.Count()).First();
+            return result;
+        }
+        public int FridayDates()
+        {
+            if (!dates.Any()) return 0;
+            int result = dates.GroupBy(i => i.DayOfWeek).Where(grp => grp.Key == DayOfWeek.Friday).Select(grp => grp.Count()).First();
+            return result;
+        }
+        public int SaturdayDates()
+        {
+            if (!dates.Any()) return 0;
+            int result = dates.GroupBy(i => i.DayOfWeek).Where(grp => grp.Key == DayOfWeek.Saturday).Select(grp => grp.Count()).First();
+            return result;
+        }
+        public int SundayDates()
+        {
+            if (!dates.Any()) return 0;
+            int result = dates.GroupBy(i => i.DayOfWeek).Where(grp => grp.Key == DayOfWeek.Sunday).Select(grp => grp.Count()).First();
             return result;
         }
     }
