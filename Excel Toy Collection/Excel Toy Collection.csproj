@@ -250,6 +250,9 @@
     <EmbeddedResource Include="SQL\SQLForm.resx">
       <DependentUpon>SQLForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Summary\Summary.resx">
+      <DependentUpon>Summary.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Excel Toy Collection_TemporaryKey.pfx" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
@@ -259,6 +262,13 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Include="Summary\Summary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Summary\Summary.Designer.cs">
+      <DependentUpon>Summary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Summary\Yet Another Summary.cs" />
     <Compile Include="ThisAddIn.cs">
       <SubType>Code</SubType>
     </Compile>

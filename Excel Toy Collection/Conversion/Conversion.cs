@@ -22,6 +22,26 @@ namespace Excel_Toy_Collection.Conversion
             new Units("K",1,0,0,0,0,1,0,0,"kelvin"),
             new Units("mol",1,0,0,0,0,0,1,0,"mole"),
             new Units("cd",1,0,0,0,0,0,0,1,"candela"),
+            new Units("Hz",1,-1,0,0,0,0,0,0,"hertz"),
+            new Units("N",1,-2,1,1,0,0,0,0,"newton"),
+            new Units("Pa",1,-2,-1,1,0,0,0,0,"pascal"),
+            new Units("J",1,-2,2,1,0,0,0,0,"joule"),
+            new Units("W",1,-3,2,1,0,0,0,0,"watt"),
+            new Units("C",1,1,0,0,1,0,0,0,"coulomb"),
+            new Units("V",1,-3,2,1,-1,0,0,0,"volt"),
+            new Units("Ω",1,-3,2,1,-2,0,0,0,"ohm"),
+            new Units("S",1,3,-2,-1,2,0,0,0,"siemens"),
+            new Units("F",1,4,-2,-1,2,0,0,0,"farad"),
+            new Units("T",1,-2,0,1,-1,0,0,0,"tesla"),
+            new Units("Wb",1,-2,2,1,-1,0,0,0,"weber"),
+            new Units("H",1,-2,2,1,-2,0,0,0,"henry"),
+            new Units("min",60,1,0,0,0,0,0,0,"minute"),
+            new Units("h",3600,1,0,0,0,0,0,0,"hour"),
+            new Units("d",86400,1,0,0,0,0,0,0,"day"),
+            new Units("L",0.001,0,3,0,0,0,0,0,"litre"),
+            new Units("t",1000,0,0,1,0,0,0,0,"tonne"),
+            new Units("bar",100000,-2,-1,1,0,0,0,0,"bar"),
+            new Units("eV",1.602128E-19,-2,2,1,0,0,0,0,"electronvolt"),
         };
         public Conversion()
         {
@@ -45,13 +65,6 @@ namespace Excel_Toy_Collection.Conversion
             lstUnits.DataSource = DefaultUnits;
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            Units a = new Units("a",10.0);
-            Units b = new Units("b",1.0);
-            MessageBox.Show(Units.Convert(9.0, a, b).ToString());
-        }
-
         private void btnGetValue_Click(object sender, EventArgs e)
         {
             Range rng;
@@ -60,13 +73,13 @@ namespace Excel_Toy_Collection.Conversion
                 rng = Globals.ThisAddIn.Application.InputBox("Select values", "Number", Type: 8);
             }catch(Exception ex)
             {
-                MessageBox.Show("Getting the range failed", "Error");
+                MessageBox.Show("Getting the range failed", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             double val;
             if (!(rng.Cells[1,1].Value is double))
             {
-                MessageBox.Show("What you selected is not a number", "Error");
+                MessageBox.Show("What you selected is not a number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             txtInputValue.Text = rng.Cells[1, 1].Value.ToString();
@@ -78,7 +91,7 @@ namespace Excel_Toy_Collection.Conversion
             double value;
             if (double.TryParse(txtInputValue.Text, out value) == false)
             {
-                MessageBox.Show("Didn't enter a valid number", "Error");
+                MessageBox.Show("Didn't enter a valid number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             //Units from = ((Units)cmbUnit1.SelectedItem).ApplyPrefix((prefix)Enum.Parse(typeof(prefix), cmbPrefix1.SelectedItem.ToString()));
@@ -92,7 +105,7 @@ namespace Excel_Toy_Collection.Conversion
             }
             catch(Exception ex)
             {
-                MessageBox.Show("You did not set the prefix", "Error");
+                MessageBox.Show("You did not set the prefix", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -126,13 +139,13 @@ namespace Excel_Toy_Collection.Conversion
         {
             if (string.IsNullOrEmpty(txtSymbol.Text))
             {
-                MessageBox.Show("Symbol is necessary", "Error");
+                MessageBox.Show("Symbol is necessary", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             double cof;
             if (double.TryParse(txtCoeficient.Text, out cof) == false)
             {
-                MessageBox.Show("Coeficient is not a valid number", "Error");
+                MessageBox.Show("Coeficient is not a valid number", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             DefaultUnits.Add(new Units(

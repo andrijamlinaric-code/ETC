@@ -13,6 +13,7 @@ using System.Windows.Forms;
 using System.Xml;
 using Excel_Toy_Collection.SQL;
 using Excel_Toy_Collection.Conversion;
+using Excel_Toy_Collection.Summary;
 //using Application = Globals.ThisAddIn.Application;
 
 namespace Excel_Toy_Collection
@@ -120,6 +121,18 @@ namespace Excel_Toy_Collection
         {
             Conversion.Conversion conversionForm = new Conversion.Conversion();
             conversionForm.Show();
+        }
+
+        private void btnSummary_Click(object sender, RibbonControlEventArgs e)
+        {
+            if (!(Globals.ThisAddIn.Application.Selection is Range))
+            {
+                MessageBox.Show("What you selected is not a range", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            //Yet_Another_Summary a = new Yet_Another_Summary(Globals.ThisAddIn.Application.Selection);
+            Summary.Summary sumForm = new Summary.Summary();
+            sumForm.Show();
         }
     }
 }
