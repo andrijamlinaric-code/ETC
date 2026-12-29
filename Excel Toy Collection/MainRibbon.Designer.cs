@@ -36,12 +36,12 @@
         {
             Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl1 = this.Factory.CreateRibbonDialogLauncher();
             this.ETCTab = this.Factory.CreateRibbonTab();
+            this.grpSQL = this.Factory.CreateRibbonGroup();
+            this.ebxConnString = this.Factory.CreateRibbonEditBox();
+            this.ebxSQLCommand = this.Factory.CreateRibbonEditBox();
             this.grpData = this.Factory.CreateRibbonGroup();
             this.TabHome = this.Factory.CreateRibbonTab();
             this.group2 = this.Factory.CreateRibbonGroup();
-            this.grpSQL = this.Factory.CreateRibbonGroup();
-            this.ebxSQLCommand = this.Factory.CreateRibbonEditBox();
-            this.ebxConnString = this.Factory.CreateRibbonEditBox();
             this.btnExecute = this.Factory.CreateRibbonButton();
             this.btnTransform = this.Factory.CreateRibbonButton();
             this.btnRgxSearch = this.Factory.CreateRibbonButton();
@@ -51,13 +51,14 @@
             this.btnExportHTML = this.Factory.CreateRibbonButton();
             this.btnExportLaTex = this.Factory.CreateRibbonButton();
             this.btnConvert = this.Factory.CreateRibbonButton();
-            this.button2 = this.Factory.CreateRibbonButton();
             this.btnSummary = this.Factory.CreateRibbonButton();
+            this.btnKeyboard = this.Factory.CreateRibbonButton();
+            this.button2 = this.Factory.CreateRibbonButton();
             this.ETCTab.SuspendLayout();
+            this.grpSQL.SuspendLayout();
             this.grpData.SuspendLayout();
             this.TabHome.SuspendLayout();
             this.group2.SuspendLayout();
-            this.grpSQL.SuspendLayout();
             this.SuspendLayout();
             // 
             // ETCTab
@@ -68,13 +69,36 @@
             this.ETCTab.Label = "ETC";
             this.ETCTab.Name = "ETCTab";
             // 
+            // grpSQL
+            // 
+            this.grpSQL.DialogLauncher = ribbonDialogLauncherImpl1;
+            this.grpSQL.Items.Add(this.btnExecute);
+            this.grpSQL.Items.Add(this.ebxConnString);
+            this.grpSQL.Items.Add(this.ebxSQLCommand);
+            this.grpSQL.Label = "SQL Driver";
+            this.grpSQL.Name = "grpSQL";
+            this.grpSQL.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.grpSQL_DialogLauncherClick);
+            // 
+            // ebxConnString
+            // 
+            this.ebxConnString.Label = "Connection String";
+            this.ebxConnString.Name = "ebxConnString";
+            this.ebxConnString.Text = null;
+            // 
+            // ebxSQLCommand
+            // 
+            this.ebxSQLCommand.Label = "SQL Command";
+            this.ebxSQLCommand.Name = "ebxSQLCommand";
+            this.ebxSQLCommand.Text = null;
+            // 
             // grpData
             // 
-            this.grpData.Items.Add(this.btnTransform);
             this.grpData.Items.Add(this.btnRgxSearch);
             this.grpData.Items.Add(this.btnExport);
             this.grpData.Items.Add(this.btnConvert);
             this.grpData.Items.Add(this.btnSummary);
+            this.grpData.Items.Add(this.btnKeyboard);
+            this.grpData.Items.Add(this.btnTransform);
             this.grpData.Label = "Data Manipulation";
             this.grpData.Name = "grpData";
             // 
@@ -92,31 +116,12 @@
             this.group2.Label = "group2";
             this.group2.Name = "group2";
             // 
-            // grpSQL
-            // 
-            this.grpSQL.DialogLauncher = ribbonDialogLauncherImpl1;
-            this.grpSQL.Items.Add(this.btnExecute);
-            this.grpSQL.Items.Add(this.ebxConnString);
-            this.grpSQL.Items.Add(this.ebxSQLCommand);
-            this.grpSQL.Label = "SQL Driver";
-            this.grpSQL.Name = "grpSQL";
-            this.grpSQL.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.grpSQL_DialogLauncherClick);
-            // 
-            // ebxSQLCommand
-            // 
-            this.ebxSQLCommand.Label = "SQL Command";
-            this.ebxSQLCommand.Name = "ebxSQLCommand";
-            // 
-            // ebxConnString
-            // 
-            this.ebxConnString.Label = "Connection String";
-            this.ebxConnString.Name = "ebxConnString";
-            // 
             // btnExecute
             // 
             this.btnExecute.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
             this.btnExecute.Label = "Execute";
             this.btnExecute.Name = "btnExecute";
+            this.btnExecute.OfficeImageId = "AdpViewSqlPane";
             this.btnExecute.ShowImage = true;
             this.btnExecute.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExecute_Click);
             // 
@@ -126,6 +131,7 @@
             this.btnTransform.Label = "Transform";
             this.btnTransform.Name = "btnTransform";
             this.btnTransform.ShowImage = true;
+            this.btnTransform.Visible = false;
             this.btnTransform.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnTransform_Click);
             // 
             // btnRgxSearch
@@ -133,6 +139,7 @@
             this.btnRgxSearch.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
             this.btnRgxSearch.Label = "Regex Search";
             this.btnRgxSearch.Name = "btnRgxSearch";
+            this.btnRgxSearch.OfficeImageId = "ChartQuickExplore";
             this.btnRgxSearch.ShowImage = true;
             this.btnRgxSearch.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnRgxSearch_Click);
             // 
@@ -145,6 +152,7 @@
             this.btnExport.Items.Add(this.btnExportLaTex);
             this.btnExport.Label = "Export";
             this.btnExport.Name = "btnExport";
+            this.btnExport.OfficeImageId = "ExportLotus";
             this.btnExport.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExport_Click);
             // 
             // btnExportCSV
@@ -180,22 +188,33 @@
             this.btnConvert.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
             this.btnConvert.Label = "Convert";
             this.btnConvert.Name = "btnConvert";
+            this.btnConvert.OfficeImageId = "TableConvertToRange";
             this.btnConvert.ShowImage = true;
             this.btnConvert.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnConvert_Click);
-            // 
-            // button2
-            // 
-            this.button2.Label = "btn TEST";
-            this.button2.Name = "button2";
-            this.button2.ShowImage = true;
             // 
             // btnSummary
             // 
             this.btnSummary.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
             this.btnSummary.Label = "Summary";
             this.btnSummary.Name = "btnSummary";
+            this.btnSummary.OfficeImageId = "AutoSummaryToolsMenu";
             this.btnSummary.ShowImage = true;
             this.btnSummary.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnSummary_Click);
+            // 
+            // btnKeyboard
+            // 
+            this.btnKeyboard.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnKeyboard.Label = "Keyboard Shortcuts";
+            this.btnKeyboard.Name = "btnKeyboard";
+            this.btnKeyboard.OfficeImageId = "HelpKeyboardShortcuts";
+            this.btnKeyboard.ShowImage = true;
+            this.btnKeyboard.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnKeyboard_Click);
+            // 
+            // button2
+            // 
+            this.button2.Label = "btn TEST";
+            this.button2.Name = "button2";
+            this.button2.ShowImage = true;
             // 
             // MainRibbon
             // 
@@ -206,14 +225,14 @@
             this.Load += new Microsoft.Office.Tools.Ribbon.RibbonUIEventHandler(this.MainRibbon_Load);
             this.ETCTab.ResumeLayout(false);
             this.ETCTab.PerformLayout();
+            this.grpSQL.ResumeLayout(false);
+            this.grpSQL.PerformLayout();
             this.grpData.ResumeLayout(false);
             this.grpData.PerformLayout();
             this.TabHome.ResumeLayout(false);
             this.TabHome.PerformLayout();
             this.group2.ResumeLayout(false);
             this.group2.PerformLayout();
-            this.grpSQL.ResumeLayout(false);
-            this.grpSQL.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -238,6 +257,7 @@
         internal Microsoft.Office.Tools.Ribbon.RibbonEditBox ebxConnString;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnConvert;
         internal Microsoft.Office.Tools.Ribbon.RibbonButton btnSummary;
+        internal Microsoft.Office.Tools.Ribbon.RibbonButton btnKeyboard;
     }
 
     partial class ThisRibbonCollection

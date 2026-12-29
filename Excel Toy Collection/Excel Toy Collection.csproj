@@ -108,6 +108,7 @@
     <Reference Include="Microsoft.VisualStudio.OLE.Interop, Version=17.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.Data" />
+    <Reference Include="System.DirectoryServices" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
@@ -203,6 +204,12 @@
       <DependentUpon>ExportForm.cs</DependentUpon>
     </Compile>
     <Compile Include="Export\Exports VanillaPlus.cs" />
+    <Compile Include="HotKeys\Just Enough Keybindings.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HotKeys\Just Enough Keybindings.Designer.cs">
+      <DependentUpon>Just Enough Keybindings.cs</DependentUpon>
+    </Compile>
     <Compile Include="MainRibbon.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -231,6 +238,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Export\ExportForm.resx">
       <DependentUpon>ExportForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HotKeys\Just Enough Keybindings.resx">
+      <DependentUpon>Just Enough Keybindings.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainRibbon.resx">
       <DependentUpon>MainRibbon.cs</DependentUpon>

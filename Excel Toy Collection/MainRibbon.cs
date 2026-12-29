@@ -14,6 +14,7 @@ using System.Xml;
 using Excel_Toy_Collection.SQL;
 using Excel_Toy_Collection.Conversion;
 using Excel_Toy_Collection.Summary;
+using Excel_Toy_Collection.HotKeys;
 //using Application = Globals.ThisAddIn.Application;
 
 namespace Excel_Toy_Collection
@@ -133,6 +134,12 @@ namespace Excel_Toy_Collection
             //Yet_Another_Summary a = new Yet_Another_Summary(Globals.ThisAddIn.Application.Selection);
             Summary.Summary sumForm = new Summary.Summary();
             sumForm.Show();
+        }
+
+        private void btnKeyboard_Click(object sender, RibbonControlEventArgs e)
+        {
+            Just_Enough_Keybindings searchWindows = new Just_Enough_Keybindings();
+            searchWindows.Show();
         }
     }
 }
