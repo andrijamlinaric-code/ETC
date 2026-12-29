@@ -37,13 +37,10 @@
             Microsoft.Office.Tools.Ribbon.RibbonDialogLauncher ribbonDialogLauncherImpl1 = this.Factory.CreateRibbonDialogLauncher();
             this.ETCTab = this.Factory.CreateRibbonTab();
             this.grpSQL = this.Factory.CreateRibbonGroup();
+            this.btnExecute = this.Factory.CreateRibbonButton();
             this.ebxConnString = this.Factory.CreateRibbonEditBox();
             this.ebxSQLCommand = this.Factory.CreateRibbonEditBox();
             this.grpData = this.Factory.CreateRibbonGroup();
-            this.TabHome = this.Factory.CreateRibbonTab();
-            this.group2 = this.Factory.CreateRibbonGroup();
-            this.btnExecute = this.Factory.CreateRibbonButton();
-            this.btnTransform = this.Factory.CreateRibbonButton();
             this.btnRgxSearch = this.Factory.CreateRibbonButton();
             this.btnExport = this.Factory.CreateRibbonSplitButton();
             this.btnExportCSV = this.Factory.CreateRibbonButton();
@@ -53,6 +50,9 @@
             this.btnConvert = this.Factory.CreateRibbonButton();
             this.btnSummary = this.Factory.CreateRibbonButton();
             this.btnKeyboard = this.Factory.CreateRibbonButton();
+            this.btnTransform = this.Factory.CreateRibbonButton();
+            this.TabHome = this.Factory.CreateRibbonTab();
+            this.group2 = this.Factory.CreateRibbonGroup();
             this.button2 = this.Factory.CreateRibbonButton();
             this.ETCTab.SuspendLayout();
             this.grpSQL.SuspendLayout();
@@ -79,6 +79,15 @@
             this.grpSQL.Name = "grpSQL";
             this.grpSQL.DialogLauncherClick += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.grpSQL_DialogLauncherClick);
             // 
+            // btnExecute
+            // 
+            this.btnExecute.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnExecute.Label = "Execute";
+            this.btnExecute.Name = "btnExecute";
+            this.btnExecute.OfficeImageId = "AdpViewSqlPane";
+            this.btnExecute.ShowImage = true;
+            this.btnExecute.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExecute_Click);
+            // 
             // ebxConnString
             // 
             this.ebxConnString.Label = "Connection String";
@@ -101,38 +110,6 @@
             this.grpData.Items.Add(this.btnTransform);
             this.grpData.Label = "Data Manipulation";
             this.grpData.Name = "grpData";
-            // 
-            // TabHome
-            // 
-            this.TabHome.ControlId.ControlIdType = Microsoft.Office.Tools.Ribbon.RibbonControlIdType.Office;
-            this.TabHome.ControlId.OfficeId = "TabHome";
-            this.TabHome.Groups.Add(this.group2);
-            this.TabHome.Label = "TabHome";
-            this.TabHome.Name = "TabHome";
-            // 
-            // group2
-            // 
-            this.group2.Items.Add(this.button2);
-            this.group2.Label = "group2";
-            this.group2.Name = "group2";
-            // 
-            // btnExecute
-            // 
-            this.btnExecute.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnExecute.Label = "Execute";
-            this.btnExecute.Name = "btnExecute";
-            this.btnExecute.OfficeImageId = "AdpViewSqlPane";
-            this.btnExecute.ShowImage = true;
-            this.btnExecute.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnExecute_Click);
-            // 
-            // btnTransform
-            // 
-            this.btnTransform.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
-            this.btnTransform.Label = "Transform";
-            this.btnTransform.Name = "btnTransform";
-            this.btnTransform.ShowImage = true;
-            this.btnTransform.Visible = false;
-            this.btnTransform.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnTransform_Click);
             // 
             // btnRgxSearch
             // 
@@ -210,11 +187,35 @@
             this.btnKeyboard.ShowImage = true;
             this.btnKeyboard.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnKeyboard_Click);
             // 
+            // btnTransform
+            // 
+            this.btnTransform.ControlSize = Microsoft.Office.Core.RibbonControlSize.RibbonControlSizeLarge;
+            this.btnTransform.Label = "Transform";
+            this.btnTransform.Name = "btnTransform";
+            this.btnTransform.ShowImage = true;
+            this.btnTransform.Visible = false;
+            this.btnTransform.Click += new Microsoft.Office.Tools.Ribbon.RibbonControlEventHandler(this.btnTransform_Click);
+            // 
+            // TabHome
+            // 
+            this.TabHome.ControlId.ControlIdType = Microsoft.Office.Tools.Ribbon.RibbonControlIdType.Office;
+            this.TabHome.ControlId.OfficeId = "TabHome";
+            this.TabHome.Groups.Add(this.group2);
+            this.TabHome.Label = "TabHome";
+            this.TabHome.Name = "TabHome";
+            // 
+            // group2
+            // 
+            this.group2.Items.Add(this.button2);
+            this.group2.Label = "group2";
+            this.group2.Name = "group2";
+            // 
             // button2
             // 
             this.button2.Label = "btn TEST";
             this.button2.Name = "button2";
             this.button2.ShowImage = true;
+            this.button2.Visible = false;
             // 
             // MainRibbon
             // 
