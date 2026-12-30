@@ -75,19 +75,19 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_4EBFB3E1406748D58AFA76784B9CC043"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
         "MsmKey" = "8:_55536E98CD960CDF41C6F9E4F07EB9FD"
         "OwnerKey" = "8:_D685B52062CA40EC83D96DCBC250E2D6"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
         {
-        "MsmKey" = "8:_64CEDD1AD1E143179B1C1D5618953557"
+        "MsmKey" = "8:_566F9569668448ED9D189EC7E6728202"
+        "OwnerKey" = "8:_UNDEFINED"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_678D609621D5420F92E47F30A7761497"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -211,6 +211,27 @@
         "PrivateKeyFile" = "8:"
         "TimeStampServer" = "8:"
         "InstallerBootstrapper" = "3:2"
+            "BootstrapperCfg:{63ACBE69-63AA-4F98-B2B6-99F9E24495F2}"
+            {
+            "Enabled" = "11:TRUE"
+            "PromptEnabled" = "11:TRUE"
+            "PrerequisitesLocation" = "2:1"
+            "Url" = "8:"
+            "ComponentsUrl" = "8:"
+                "Items"
+                {
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:.NETFramework,Version=v4.7.2"
+                    {
+                    "Name" = "8:Microsoft .NET Framework 4.7.2 (x86 and x64)"
+                    "ProductCode" = "8:.NETFramework,Version=v4.7.2"
+                    }
+                    "{EDC2488A-8267-493A-A98E-7D9C3B36CDF3}:Microsoft.VSTORuntime.4.0"
+                    {
+                    "Name" = "8:Microsoft Visual Studio 2010 Tools for Office Runtime (x86 and x64)"
+                    "ProductCode" = "8:Microsoft.VSTORuntime.4.0"
+                    }
+                }
+            }
         }
         "Release"
         {
@@ -283,7 +304,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -314,7 +335,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -345,7 +366,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -376,7 +397,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -407,28 +428,8 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_4EBFB3E1406748D58AFA76784B9CC043"
-            {
-            "SourcePath" = "8:..\\Excel Toy Collection\\publish\\Application Files\\Excel Toy Collection_1_0_0_3\\Excel Toy Collection.dll.manifest"
-            "TargetName" = "8:Excel Toy Collection.dll.manifest"
-            "Tag" = "8:"
-            "Folder" = "8:_4BAA1077D7CB4B39B5CE664EDB18D31D"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_55536E98CD960CDF41C6F9E4F07EB9FD"
@@ -458,14 +459,34 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_64CEDD1AD1E143179B1C1D5618953557"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_566F9569668448ED9D189EC7E6728202"
             {
-            "SourcePath" = "8:..\\Excel Toy Collection\\publish\\Application Files\\Excel Toy Collection_1_0_0_3\\Excel Toy Collection.vsto"
+            "SourcePath" = "8:..\\Excel Toy Collection\\bin\\Release\\Excel Toy Collection.vsto"
             "TargetName" = "8:Excel Toy Collection.vsto"
+            "Tag" = "8:"
+            "Folder" = "8:_4BAA1077D7CB4B39B5CE664EDB18D31D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_678D609621D5420F92E47F30A7761497"
+            {
+            "SourcePath" = "8:..\\Excel Toy Collection\\bin\\Release\\Excel Toy Collection.dll.manifest"
+            "TargetName" = "8:Excel Toy Collection.dll.manifest"
             "Tag" = "8:"
             "Folder" = "8:_4BAA1077D7CB4B39B5CE664EDB18D31D"
             "Condition" = "8:"
@@ -509,7 +530,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -540,7 +561,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -602,7 +623,7 @@
             "SharedLegacy" = "11:FALSE"
             "PackageAs" = "3:1"
             "Register" = "3:1"
-            "Exclude" = "11:FALSE"
+            "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
@@ -649,9 +670,32 @@
         }
         "LaunchCondition"
         {
+            "{836E08B8-0285-4809-BA42-01DB6754A45D}:_39443785D5094462B9B9BCCFDA861FAD"
+            {
+            "Name" = "8:Verify VSTO 2010 Runtime avaliability."
+            "Condition" = "8:VSTORUNTIMEREDIST >= \"10.0.30319\" OR OFFICERUNTIME >=\"10.0.21022\""
+            "Message" = "8:The Visual Studio 2010 Tools for Office Runtime is not installed. Please run Setup.exe to install the Add-in."
+            "InstallUrl" = "8:"
+            }
         }
         "Locator"
         {
+            "{CF66B7F7-B7DA-4B08-A67A-233430638C9C}:_8776E5702B58427DB8724CBFC3F30408"
+            {
+            "Name" = "8:Search for Office VSTO Runtime"
+            "Root" = "2:1"
+            "RegKey" = "8:SOFTWARE\\Microsoft\\VSTO Runtime Setup\\v4"
+            "Value" = "8:Version"
+            "Property" = "8:OFFICERUNTIME"
+            }
+            "{CF66B7F7-B7DA-4B08-A67A-233430638C9C}:_C45D142B07DB476FBC95AF435E49E8AC"
+            {
+            "Name" = "8:Search for VSTO 2010 Runtime"
+            "Root" = "2:1"
+            "RegKey" = "8:SOFTWARE\\Microsoft\\VSTO Runtime Setup\\v4R"
+            "Value" = "8:Version"
+            "Property" = "8:VSTORUNTIMEREDIST"
+            }
         }
         "MsiBootstrapper"
         {
@@ -663,7 +707,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Excel Toy Collection"
         "ProductCode" = "8:{54C6F162-06BA-4163-ABD4-34E6768576D0}"
-        "PackageCode" = "8:{2DACA30F-7C4C-45B8-9CB6-183DC9DF8074}"
+        "PackageCode" = "8:{913018D4-D265-4D83-A571-2325228C05A9}"
         "UpgradeCode" = "8:{461D1956-59A1-4BBD-9F86-FD1683A2896C}"
         "AspNetVersion" = "8:"
         "RestartWWWService" = "11:FALSE"
@@ -756,20 +800,6 @@
                     "Transitive" = "11:FALSE"
                         "Keys"
                         {
-                            "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_771968EAAEF447EDAA5C0F4F65E7AD44"
-                            {
-                            "Name" = "8:[Manufacturer]"
-                            "Condition" = "8:"
-                            "AlwaysCreate" = "11:FALSE"
-                            "DeleteAtUninstall" = "11:FALSE"
-                            "Transitive" = "11:FALSE"
-                                "Keys"
-                                {
-                                }
-                                "Values"
-                                {
-                                }
-                            }
                             "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_AD9CA42F06B94E3592B66C65FA368F83"
                             {
                             "Name" = "8:Microsoft"
@@ -815,6 +845,20 @@
                                                             "Transitive" = "11:FALSE"
                                                                 "Keys"
                                                                 {
+                                                                    "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_E8C9FE559E214E97B784A5A16AE59E8C"
+                                                                    {
+                                                                    "Name" = "8:[Manufacturer]"
+                                                                    "Condition" = "8:"
+                                                                    "AlwaysCreate" = "11:FALSE"
+                                                                    "DeleteAtUninstall" = "11:FALSE"
+                                                                    "Transitive" = "11:FALSE"
+                                                                        "Keys"
+                                                                        {
+                                                                        }
+                                                                        "Values"
+                                                                        {
+                                                                        }
+                                                                    }
                                                                 }
                                                                 "Values"
                                                                 {
@@ -832,7 +876,7 @@
                                                                     "Condition" = "8:"
                                                                     "Transitive" = "11:FALSE"
                                                                     "ValueTypes" = "3:1"
-                                                                    "Value" = "8:[TARGETDIR]Excel Toy Collection.vsto|vsto"
+                                                                    "Value" = "8:file:///[TARGETDIR]Excel Toy Collection.vsto|vstolocal"
                                                                     }
                                                                     "{ADCFDA98-8FDD-45E4-90BC-E3D20B029870}:_C92656F5D71344DEA176778F82947AA2"
                                                                     {
