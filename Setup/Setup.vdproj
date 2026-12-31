@@ -81,13 +81,7 @@
         }
         "Entry"
         {
-        "MsmKey" = "8:_566F9569668448ED9D189EC7E6728202"
-        "OwnerKey" = "8:_UNDEFINED"
-        "MsmSig" = "8:_UNDEFINED"
-        }
-        "Entry"
-        {
-        "MsmKey" = "8:_678D609621D5420F92E47F30A7761497"
+        "MsmKey" = "8:_5CEEC0682F5F4DEDAD3140429C60E6F0"
         "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
@@ -101,6 +95,12 @@
         {
         "MsmKey" = "8:_681A9A1897D82E85EDB6C9561023477D"
         "OwnerKey" = "8:_A698AEC6002DA25677C1AAA333D849E9"
+        "MsmSig" = "8:_UNDEFINED"
+        }
+        "Entry"
+        {
+        "MsmKey" = "8:_94E2EE0B01AC4F7B8BB507FD82B810EC"
+        "OwnerKey" = "8:_UNDEFINED"
         "MsmSig" = "8:_UNDEFINED"
         }
         "Entry"
@@ -463,30 +463,10 @@
             "IsDependency" = "11:TRUE"
             "IsolateTo" = "8:"
             }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_566F9569668448ED9D189EC7E6728202"
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_5CEEC0682F5F4DEDAD3140429C60E6F0"
             {
-            "SourcePath" = "8:..\\Excel Toy Collection\\bin\\Release\\Excel Toy Collection.vsto"
+            "SourcePath" = "8:..\\Excel Toy Collection\\bin\\Debug\\Excel Toy Collection.vsto"
             "TargetName" = "8:Excel Toy Collection.vsto"
-            "Tag" = "8:"
-            "Folder" = "8:_4BAA1077D7CB4B39B5CE664EDB18D31D"
-            "Condition" = "8:"
-            "Transitive" = "11:FALSE"
-            "Vital" = "11:TRUE"
-            "ReadOnly" = "11:FALSE"
-            "Hidden" = "11:FALSE"
-            "System" = "11:FALSE"
-            "Permanent" = "11:FALSE"
-            "SharedLegacy" = "11:FALSE"
-            "PackageAs" = "3:1"
-            "Register" = "3:1"
-            "Exclude" = "11:FALSE"
-            "IsDependency" = "11:FALSE"
-            "IsolateTo" = "8:"
-            }
-            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_678D609621D5420F92E47F30A7761497"
-            {
-            "SourcePath" = "8:..\\Excel Toy Collection\\bin\\Release\\Excel Toy Collection.dll.manifest"
-            "TargetName" = "8:Excel Toy Collection.dll.manifest"
             "Tag" = "8:"
             "Folder" = "8:_4BAA1077D7CB4B39B5CE664EDB18D31D"
             "Condition" = "8:"
@@ -532,6 +512,26 @@
             "Register" = "3:1"
             "Exclude" = "11:TRUE"
             "IsDependency" = "11:TRUE"
+            "IsolateTo" = "8:"
+            }
+            "{1FB2D0AE-D3B9-43D4-B9DD-F88EC61E35DE}:_94E2EE0B01AC4F7B8BB507FD82B810EC"
+            {
+            "SourcePath" = "8:..\\Excel Toy Collection\\bin\\Debug\\Excel Toy Collection.dll.manifest"
+            "TargetName" = "8:Excel Toy Collection.dll.manifest"
+            "Tag" = "8:"
+            "Folder" = "8:_4BAA1077D7CB4B39B5CE664EDB18D31D"
+            "Condition" = "8:"
+            "Transitive" = "11:FALSE"
+            "Vital" = "11:TRUE"
+            "ReadOnly" = "11:FALSE"
+            "Hidden" = "11:FALSE"
+            "System" = "11:FALSE"
+            "Permanent" = "11:FALSE"
+            "SharedLegacy" = "11:FALSE"
+            "PackageAs" = "3:1"
+            "Register" = "3:1"
+            "Exclude" = "11:FALSE"
+            "IsDependency" = "11:FALSE"
             "IsolateTo" = "8:"
             }
             "{9F6F8455-1EF1-4B85-886A-4223BCC8E7F7}:_A698AEC6002DA25677C1AAA333D849E9"
@@ -707,7 +707,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:Excel Toy Collection"
         "ProductCode" = "8:{54C6F162-06BA-4163-ABD4-34E6768576D0}"
-        "PackageCode" = "8:{913018D4-D265-4D83-A571-2325228C05A9}"
+        "PackageCode" = "8:{5D725AA7-8188-433E-B20D-017ECA9A1FA4}"
         "UpgradeCode" = "8:{461D1956-59A1-4BBD-9F86-FD1683A2896C}"
         "AspNetVersion" = "8:"
         "RestartWWWService" = "11:FALSE"
@@ -845,20 +845,6 @@
                                                             "Transitive" = "11:FALSE"
                                                                 "Keys"
                                                                 {
-                                                                    "{60EA8692-D2D5-43EB-80DC-7906BF13D6EF}:_E8C9FE559E214E97B784A5A16AE59E8C"
-                                                                    {
-                                                                    "Name" = "8:[Manufacturer]"
-                                                                    "Condition" = "8:"
-                                                                    "AlwaysCreate" = "11:FALSE"
-                                                                    "DeleteAtUninstall" = "11:FALSE"
-                                                                    "Transitive" = "11:FALSE"
-                                                                        "Keys"
-                                                                        {
-                                                                        }
-                                                                        "Values"
-                                                                        {
-                                                                        }
-                                                                    }
                                                                 }
                                                                 "Values"
                                                                 {

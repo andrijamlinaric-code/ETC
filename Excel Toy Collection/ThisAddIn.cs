@@ -8,6 +8,7 @@ using Office = Microsoft.Office.Core;
 using Microsoft.Office.Tools.Excel;
 using Microsoft.Office.Interop.Excel;
 using Microsoft.Office.Core;
+using System.Windows.Forms;
 
 namespace Excel_Toy_Collection
 {
@@ -15,14 +16,23 @@ namespace Excel_Toy_Collection
     {
         private void ThisAddIn_Startup(object sender, System.EventArgs e)
         {
-            Excel.Style myStyle = Globals.ThisAddIn.Application.ActiveWorkbook.Styles.Add("Custom");
-            myStyle.IncludeNumber = true;
-            myStyle.NumberFormat = "0,00#.##";
-            myStyle.IncludePatterns = false;
-            myStyle.IncludeProtection = false;
-            myStyle.IncludeFont = false;
-            myStyle.IncludeBorder = false;
-            myStyle.IncludeAlignment = false;
+            /*
+            try
+            {
+                Excel.Style myStyle = Globals.ThisAddIn.Application.ActiveWorkbook.Styles.Add("Custom");
+                myStyle.IncludeNumber = true;
+                myStyle.NumberFormat = "0,00#.##";
+                myStyle.IncludePatterns = false;
+                myStyle.IncludeProtection = false;
+                myStyle.IncludeFont = false;
+                myStyle.IncludeBorder = false;
+                myStyle.IncludeAlignment = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            */
         }
 
         private void ThisAddIn_Shutdown(object sender, System.EventArgs e)
